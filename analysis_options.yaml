@@ -1,1 +1,69 @@
 include: package:flutter_lints/flutter.yaml
+linter:
+  rules:
+    ## 🔹 Mejores prácticas
+    avoid_print: true # Evita usar print(), usa debugPrint() o logs
+    avoid_redundant_argument_values: true # No repitas argumentos con valores por defecto
+    prefer_final_fields: true # Usa `final` en campos privados que no cambian
+    prefer_const_constructors: true # Usa `const` siempre que sea posible
+    prefer_const_literals_to_create_immutables: true # Convierte listas/maps/sets en constantes
+    prefer_expression_function_bodies: true # Usa funciones de una sola expresión `=>`
+
+    ## 🔹 Código más seguro y menos propenso a errores
+    always_put_required_named_parameters_first: true # `required` siempre debe ir al inicio
+    annotate_overrides: true # Obliga a usar `@override` cuando sea necesario
+    avoid_dynamic_calls: true # Evita llamadas dinámicas (pueden romper en runtime)
+    avoid_void_async: true # Evita `void` en funciones `async`
+    null_closures: true # Evita closures que pueden devolver `null`
+
+    ## 🔹 Organización y estilo
+    prefer_single_quotes: true # Usa comillas simples en lugar de dobles
+    sort_child_properties_last: true # Organiza las propiedades de los widgets correctamente
+    # sort_constructors_first: true # Ordena constructores antes de otros métodos
+    sort_unnamed_constructors_first: true # Los constructores sin nombre deben ir primero
+    use_super_parameters: true # Usa `super.param` en constructores si es posible
+
+    ## 🔹 Eficiencia y rendimiento
+    avoid_unnecessary_containers: true # Evita `Container` innecesarios en UI
+    unnecessary_lambdas: true # Evita lambdas innecesarias (mejora rendimiento)
+    unnecessary_null_checks: true # No uses `!` innecesarios en variables no nulas
+    unnecessary_this: true # No uses `this.` si no es necesario
+
+    ## 🔹 Seguridad en Null Safety
+    always_declare_return_types: true # Siempre declara el tipo de retorno en funciones
+    prefer_typing_uninitialized_variables: true # No uses `var` en variables sin inicializar
+    avoid_types_as_parameter_names: true # Evita usar nombres de tipos como nombres de parámetros
+
+    ## 🔹 Estilo de Código
+    prefer_final_locals: true # Usa `final` en variables locales que no cambian
+    prefer_interpolation_to_compose_strings: true # Usa `${}` en lugar de concatenación con `+`
+    avoid_double_and_int_checks: true # Evita comprobar si un número es `double` o `int`
+    avoid_positional_boolean_parameters: true # Usa named parameters en lugar de `bool` posicionales
+    unnecessary_overrides: true # No sobrescribas métodos sin necesidad
+    # prefer_relative_imports: true # Usa imports relativos dentro del proyecto
+    unnecessary_nullable_for_final_variable_declarations: true # No hagas `final String?` innecesariamente
+
+    ## 🔹 Organización y Limpieza
+    sort_pub_dependencies: true # Ordena automáticamente las dependencias en `pubspec.yaml`
+    require_trailing_commas: true # Agrega comas al final de listas/mapas/métodos para mejor legibilidad
+    avoid_slow_async_io: true # Detecta operaciones I/O lentas en `async`
+
+    ## 🔹 Seguridad y Null Safety
+    avoid_null_checks_in_equality_operators: true # Evita verificar `null` en operadores de igualdad
+    no_leading_underscores_for_local_identifiers: true # No uses `_` en nombres de variables locales
+    parameter_assignments: true # No reasignes valores a parámetros de métodos
+
+    ## 🔹 Optimización de Widgets en Flutter
+    prefer_const_declarations: true # Usa `const` siempre que sea posible
+# Additional information about this file can be found at
+# https://dart.dev/guides/language/analysis-options
+analyzer:
+  errors:
+    avoid_redundant_argument_values: ignore
+    require_trailing_commas: ignore
+  plugins:
+    - custom_lint
+
+custom_lint:
+  rules:
+    - riverpod_lint
