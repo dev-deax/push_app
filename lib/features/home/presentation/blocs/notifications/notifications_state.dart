@@ -2,7 +2,7 @@ part of 'notifications_bloc.dart';
 
 class NotificationsState extends Equatable {
   final AuthorizationStatus authorizationStatus;
-  final List notifications;
+  final List<PushMessage> notifications;
   const NotificationsState({
     this.authorizationStatus = AuthorizationStatus.notDetermined,
     this.notifications = const [],
@@ -10,7 +10,7 @@ class NotificationsState extends Equatable {
 
   NotificationsState copyWith({
     AuthorizationStatus? authorizationStatus,
-    List? notifications,
+    List<PushMessage>? notifications,
   }) =>
       NotificationsState(
         authorizationStatus: authorizationStatus ?? this.authorizationStatus,
