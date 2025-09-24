@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:push_app/config/local_notification/local_notification.dart';
 import 'package:push_app/features/home/domain/enitities/push_message.dart';
 import 'package:push_app/firebase_options.dart';
 
@@ -34,6 +35,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
       badge: true,
       sound: true,
     );
+    await requestPermissionLocalNotification();
     add(NotificationStatusChanged(status: settings.authorizationStatus));
   }
 
