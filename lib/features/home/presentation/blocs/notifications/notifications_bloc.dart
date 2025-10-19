@@ -5,7 +5,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:push_app/config/local_notification/local_notification.dart';
-import 'package:push_app/features/home/domain/enitities/push_message.dart';
+import 'package:push_app/features/home/domain/entities/push_message.dart';
 import 'package:push_app/firebase_options.dart';
 
 part 'notifications_event.dart';
@@ -17,7 +17,7 @@ Future<void> fcmBackgroundMessageHandler(RemoteMessage message) async {
 
 class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-
+  int _messageId = 0;
   NotificationsBloc() : super(const NotificationsState()) {
     on<NotificationStatusChanged>(_onNotificationStatusChanged);
     on<PushMessageReceived>(_onPushMessageReceived);
@@ -35,7 +35,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
       badge: true,
       sound: true,
     );
-    await requestPermissionLocalNotification();
+    await LocalNotification.requestPermissionLocalNotification();
     add(NotificationStatusChanged(status: settings.authorizationStatus));
   }
 
@@ -74,6 +74,13 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
       sentAt: DateTime.now(),
       data: message.data,
       image: message.notification?.android?.imageUrl ?? message.notification?.apple?.imageUrl,
+    );
+    log('Message ID: $_messageId');
+    LocalNotification.showNotification(
+      id: ++_messageId,
+      title: pushMessage.title,
+      body: pushMessage.body,
+      payload: pushMessage.data?.toString(),
     );
     add(PushMessageReceived(pushMessage: pushMessage));
   }

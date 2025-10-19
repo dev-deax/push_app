@@ -1,7 +1,7 @@
 plugins {
     id "com.android.application"
     // START: FlutterFire Configuration
-    id("com.google.gms.google-services") version "4.4.1"
+    id("com.google.gms.google-services")
     // END: FlutterFire Configuration
     id "kotlin-android"
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -50,6 +50,11 @@ flutter {
 
 dependencies {
     implementation "androidx.core:core-ktx:1.10.1"
+    
+    // Firebase dependencies
+    implementation platform('com.google.firebase:firebase-bom:32.7.0')
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'com.google.firebase:firebase-analytics'
 
     // ✅ Agrega esta línea para permitir el uso de funciones modernas de Java
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
