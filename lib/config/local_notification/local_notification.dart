@@ -1,4 +1,7 @@
+import 'dart:developer';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:push_app/config/router/app_router.dart';
 
 class LocalNotification {
   static Future<void> requestPermissionLocalNotification() async {
@@ -12,10 +15,7 @@ class LocalNotification {
     //TODO: Add iOS initialization settings
     const initializationSettings = InitializationSettings(android: androidInitializationSettings);
     //TODO: Add iOS initialization settings
-    await flutterLocalNotificationsPlugin.initialize(
-      initializationSettings,
-      //TODO: metodo para manejar las notificaciones
-    );
+    await flutterLocalNotificationsPlugin.initialize(initializationSettings, onDidReceiveNotificationResponse: onDidReceiveNotificationResponse);
   }
 
   static Future<void> showNotification({required int id, String? title, String? body, String? payload}) async {
@@ -38,5 +38,9 @@ class LocalNotification {
       notificationDetails,
       payload: payload,
     );
+  }
+
+  static void onDidReceiveNotificationResponse(NotificationResponse response) {
+    appRouter.push('/notification/${response.payload}');
   }
 }

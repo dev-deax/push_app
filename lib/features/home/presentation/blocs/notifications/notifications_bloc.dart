@@ -4,7 +4,6 @@ import 'package:equatable/equatable.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:push_app/config/local_notification/local_notification.dart';
 import 'package:push_app/features/home/domain/entities/push_message.dart';
 import 'package:push_app/firebase_options.dart';
 
@@ -18,7 +17,12 @@ Future<void> fcmBackgroundMessageHandler(RemoteMessage message) async {
 class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   int _messageId = 0;
-  NotificationsBloc() : super(const NotificationsState()) {
+
+  final Future<void> Function() requestLocalNotificationPermission;
+
+  final void Function({required int id, String? title, String? body, String? payload})? showLocalNotification;
+
+  NotificationsBloc({required this.requestLocalNotificationPermission, this.showLocalNotification}) : super(const NotificationsState()) {
     on<NotificationStatusChanged>(_onNotificationStatusChanged);
     on<PushMessageReceived>(_onPushMessageReceived);
     _initializeStatusCheck();
@@ -35,7 +39,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
       badge: true,
       sound: true,
     );
-    await LocalNotification.requestPermissionLocalNotification();
+    await requestLocalNotificationPermission();
     add(NotificationStatusChanged(status: settings.authorizationStatus));
   }
 
@@ -76,12 +80,14 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
       image: message.notification?.android?.imageUrl ?? message.notification?.apple?.imageUrl,
     );
     log('Message ID: $_messageId');
-    LocalNotification.showNotification(
-      id: ++_messageId,
-      title: pushMessage.title,
-      body: pushMessage.body,
-      payload: pushMessage.data?.toString(),
-    );
+    if (showLocalNotification != null) {
+      showLocalNotification!(
+        id: ++_messageId,
+        title: pushMessage.title,
+        body: pushMessage.body,
+        payload: pushMessage.messageId,
+      );
+    }
     add(PushMessageReceived(pushMessage: pushMessage));
   }
 

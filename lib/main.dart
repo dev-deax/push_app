@@ -15,7 +15,11 @@ void main() async {
   runApp(
     MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => NotificationsBloc()),
+        BlocProvider(
+            create: (context) => NotificationsBloc(
+                  requestLocalNotificationPermission: LocalNotification.requestPermissionLocalNotification,
+                  showLocalNotification: LocalNotification.showNotification,
+                )),
       ],
       child: const MainApp(),
     ),
